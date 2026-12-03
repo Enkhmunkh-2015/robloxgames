@@ -144,3 +144,316 @@ h1{
         line-height: 1.5;
     }
 }
+nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+#gameSearch {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid #444;
+    outline: none;
+    background: #151c2c;
+    color: white;
+    width: 200px;
+}
+
+#themeToggle {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    background: #252d40;
+    color: white;
+}
+
+#searchResults {
+    display: none;
+    position: absolute;
+    top: 48px;
+    left: 0;
+    width: 200px;
+    background: #151c2c;
+    border-radius: 10px;
+    z-index: 999;
+    overflow: hidden;
+}
+
+#searchResults a {
+    display: block;
+    padding: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+#searchResults a:hover {
+    background: #343f59;
+}
+
+/* LIGHT MODE */
+
+body.light-mode {
+    background: #f5f6fa;
+    color: #171923;
+}
+
+body.light-mode nav {
+    background: #ffffff;
+}
+
+body.light-mode .nav-tools input {
+    background: #ffffff;
+    color: #171923;
+    border-color: #ddd;
+}
+
+body.light-mode #themeToggle {
+    background: #e5e7eb;
+    color: #171923;
+}
+
+body.light-mode #searchResults {
+    background: #ffffff;
+    border: 1px solid #ddd;
+}
+
+body.light-mode #searchResults a {
+    color: #171923;
+}
+
+body.light-mode #searchResults a:hover {
+    background: #e5e7eb;
+}
+
+
+/* Search and theme controls */
+.nav-tools {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: relative;
+    z-index: 10;
+    width: min(100% - 32px, 840px);
+    margin: 18px auto;
+}
+
+#gameSearch {
+    box-sizing: border-box;
+    width: min(100%, 260px);
+    padding: 10px 15px;
+    border: 1px solid #444;
+    border-radius: 10px;
+    outline: none;
+    background: #151c2c;
+    color: #fff;
+    font: inherit;
+}
+
+#gameSearch:focus {
+    border-color: #ae5c1d;
+    box-shadow: 0 0 0 3px rgba(174, 92, 29, 0.18);
+}
+
+#themeToggle {
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    background: #252d40;
+    color: #fff;
+}
+
+#themeToggle:hover {
+    opacity: .85;
+}
+
+#searchResults {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(260px, 100%);
+    max-height: 260px;
+    overflow-y: auto;
+    background: #151c2c;
+    border: 1px solid #39445b;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    z-index: 1000;
+}
+
+#searchResults a,
+#searchResults .no-results {
+    display: block;
+    padding: 12px 14px;
+    color: #fff;
+    text-decoration: none;
+}
+
+#searchResults a:hover {
+    background: #343f59;
+}
+
+#searchResults .no-results {
+    color: #bbb;
+}
+
+/* Dark theme defaults and smooth theme changes */
+body {
+    background: #111827;
+    color: #f3f4f6;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+body.dark-mode .menu {
+    background-color: rgba(45, 55, 72, .92);
+    border-bottom-color: #374151;
+}
+
+body.dark-mode .movie {
+    background: rgba(45, 95, 45, .9);
+}
+
+/* Light theme */
+body.light-mode {
+    background: #f5f6fa;
+    color: #171923;
+}
+
+body.light-mode .menu {
+    background: rgba(255,255,255,.94);
+    border-bottom-color: #d1d5db;
+}
+
+body.light-mode .menu a {
+    color: #303846;
+}
+
+body.light-mode .movie {
+    background: #e5f0df;
+    box-shadow: 0 4px 24px rgba(0,0,0,.12);
+}
+
+body.light-mode .info,
+body.light-mode .year,
+body.light-mode .label,
+body.light-mode .name {
+    color: #171923;
+}
+
+body.light-mode .desc {
+    color: #24516b;
+}
+
+body.light-mode #gameSearch {
+    background: #fff;
+    color: #171923;
+    border-color: #cbd5e1;
+}
+
+body.light-mode #themeToggle {
+    background: #e5e7eb;
+    color: #171923;
+}
+
+body.light-mode #searchResults {
+    background: #fff;
+    border-color: #d1d5db;
+}
+
+body.light-mode #searchResults a {
+    color: #171923;
+}
+
+body.light-mode #searchResults a:hover {
+    background: #e5e7eb;
+}
+
+body.light-mode #searchResults .no-results {
+    color: #555;
+}
+
+@media (max-width: 480px) {
+    .nav-tools {
+        width: calc(100% - 20px);
+        gap: 8px;
+    }
+
+    #gameSearch {
+        flex: 1 1 170px;
+        min-width: 0;
+    }
+}
+
+
+/* ===== Final theme fixes ===== */
+body.dark-mode {
+    background-color: #111827;
+    color: #f3f4f6;
+}
+body.dark-mode .hero h1,
+body.dark-mode .info h2,
+body.dark-mode .year,
+body.dark-mode .label {
+    color: #f3f4f6;
+}
+body.dark-mode .menu {
+    background-color: rgba(31, 41, 55, .96);
+    border-bottom-color: #374151;
+}
+body.dark-mode .menu a {
+    color: #f3f4f6;
+}
+body.dark-mode .movie {
+    background: #244b32;
+}
+body.dark-mode .desc {
+    color: #bfdbfe;
+}
+
+body.light-mode {
+    background-color: #f5f6fa;
+    color: #171923;
+}
+body.light-mode .hero h1,
+body.light-mode .info h2,
+body.light-mode .year,
+body.light-mode .label {
+    color: #171923;
+}
+body.light-mode .menu {
+    background-color: rgba(255, 255, 255, .96);
+    border-bottom-color: #d1d5db;
+}
+body.light-mode .menu a {
+    color: #303846;
+}
+body.light-mode .movie {
+    background: #e5f0df;
+}
+body.light-mode .desc {
+    color: #24516b;
+}
+body.light-mode #gameSearch {
+    background: #fff;
+    color: #171923;
+    border-color: #cbd5e1;
+}
+body.light-mode #searchResults {
+    background: #fff;
+    border-color: #d1d5db;
+}
+body.light-mode #searchResults a {
+    color: #171923;
+}
+body.light-mode #searchResults a:hover {
+    background: #e5e7eb;
+}

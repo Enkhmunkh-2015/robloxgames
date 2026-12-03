@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Roblox Wiki - Fisch</title>
     <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
     <header class="hero">
         <h1>roblox</h1>
@@ -17,8 +15,15 @@
         <a href="./bloxfruit.html">BLOX FRUIT</a>
         <a href="./bedwars.html">bedwars</a>
     </nav>
+
+    <div class="nav-tools">
+        <input type="search" id="gameSearch" placeholder="Search games..." autocomplete="off" aria-label="Search games">
+        <div id="searchResults"></div>
+        <button id="themeToggle" type="button">☀️ Light</button>
+    </div>
+
     <main class="movie">
-        <img src="https://i.redd.it/ewzc20gdga4e1.jpeg" alt="">
+        <img src="https://i.redd.it/ewzc20gdga4e1.jpeg" alt="Fisch game">
         <div class="info">
             <h2>FISCH</h2>
             <p class="year">2024</p>
@@ -29,8 +34,99 @@
         </div>
     </main>
 
-    </div>
-    </main>
-</body>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Зөвхөн энэ Roblox Wiki сайт дээр байгаа тоглоомууд.
+    const games = [
+        { name: "Fisch", url: "./index.html", keywords: "fisch fish fishing" },
+        { name: "Blox Fruits", url: "./bloxfruit.html", keywords: "blox bloxfruit fruit one piece" },
+        { name: "BedWars", url: "./bedwars.html", keywords: "bedwars bed wars pvp" }
+    ];
 
+    const searchInput = document.getElementById("gameSearch");
+    const resultsBox = document.getElementById("searchResults");
+    const themeButton = document.getElementById("themeToggle");
+
+    // Theme-г бүх хуудсанд ижил хадгална.
+    const savedTheme = localStorage.getItem("robloxWikiTheme") || "dark";
+
+    function setTheme(theme) {
+        document.body.classList.toggle("light-mode", theme === "light");
+        document.body.classList.toggle("dark-mode", theme === "dark");
+        localStorage.setItem("robloxWikiTheme", theme);
+
+        if (themeButton) {
+            themeButton.textContent = theme === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+            themeButton.setAttribute(
+                "aria-label",
+                theme === "dark" ? "Light mode руу шилжих" : "Dark mode руу шилжих"
+            );
+        }
+    }
+
+    setTheme(savedTheme);
+
+    if (themeButton) {
+        themeButton.addEventListener("click", () => {
+            const isCurrentlyLight = document.body.classList.contains("light-mode");
+            setTheme(isCurrentlyLight ? "dark" : "light");
+        });
+    }
+
+    if (searchInput && resultsBox) {
+        searchInput.addEventListener("input", () => {
+            const query = searchInput.value.trim().toLowerCase();
+            resultsBox.replaceChildren();
+
+            if (!query) {
+                resultsBox.style.display = "none";
+                return;
+            }
+
+            const matches = games.filter(game =>
+                (game.name + " " + game.keywords).toLowerCase().includes(query)
+            );
+
+            if (matches.length === 0) {
+                const message = document.createElement("div");
+                message.className = "no-results";
+                message.textContent = "Танай сайтад ийм тоглоом алга байна.";
+                resultsBox.appendChild(message);
+            } else {
+                matches.forEach(game => {
+                    const link = document.createElement("a");
+                    link.href = game.url;
+                    link.textContent = game.name;
+                    link.addEventListener("click", event => {
+                        // Өөрийн сайтын тухайн HTML хуудас руу л шилжинэ.
+                        event.preventDefault();
+                        window.location.assign(new URL(game.url, window.location.href).href);
+                    });
+                    resultsBox.appendChild(link);
+                });
+            }
+
+            resultsBox.style.display = "block";
+        });
+
+        searchInput.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                const firstLink = resultsBox.querySelector("a");
+                if (firstLink) firstLink.click();
+            } else if (event.key === "Escape") {
+                resultsBox.style.display = "none";
+                searchInput.blur();
+            }
+        });
+
+        document.addEventListener("click", event => {
+            if (!event.target.closest(".nav-tools")) {
+                resultsBox.style.display = "none";
+            }
+        });
+    }
+});
+</script>
+
+</body>
 </html>
